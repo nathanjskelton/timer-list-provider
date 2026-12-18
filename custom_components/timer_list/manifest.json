@@ -1,0 +1,13 @@
+{
+  "domain": "timer_list",
+  "name": "Timer List",
+  "codeowners": ["@nathanjskelton"],
+  "config_flow": true,
+  "dependencies": ["frontend", "http"],
+  "documentation": "https://github.com/nathanjskelton/timer-list-provider",
+  "integration_type": "helper",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/nathanjskelton/timer-list-provider/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}
