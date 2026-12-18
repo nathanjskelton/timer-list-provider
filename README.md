@@ -1,42 +1,30 @@
-# Timer List
+# Timer List Provider
 
-A HACS-compatible Home Assistant integration that adds `timer_list` entities. Each entity holds an arbitrary, dynamic list of timers that you add, pause, extend and cancel at runtime. Timers survive restarts.
+A HACS-compatible Home Assistant integration that lets you create your own **timer lists**: entities of Home Assistant's built-in [`timer_list`](https://www.home-assistant.io/integrations/timer_list) platform, holding any number of dynamic timers. Timers survive restarts. A Lovelace card is bundled.
+
+> Requires a Home Assistant version that includes the `timer_list` platform.
 
 ## Install
 
 1. HACS → Custom repositories → add this repo as an *Integration*.
-2. Install **Timer List** and restart Home Assistant.
-3. Settings → Devices & services → Add integration → **Timer List**, and give the list a name (e.g. `Kitchen` → `timer_list.kitchen`).
+2. Install **Timer List Provider** and restart Home Assistant.
+3. Settings → Devices & services → Add integration → **Timer List Provider**, and name the list (e.g. `Kitchen` → `timer_list.kitchen`).
 
-## Entity
+## Using timers
 
-- **State:** `active` (any timer running), `paused`, or `idle`.
-- **Attributes:** `timers` (each with `id`, `name`, `status`, `duration`, `finishes_at`, `remaining`), `count`, `active_count`, `next_finish`.
-
-## Services (target a `timer_list` entity)
-
-| Service | Fields |
-|---|---|
-| `timer_list.add_timer` | `duration`, `name?`, `timer_id?` — returns `{timer_id}` as a response |
-| `timer_list.cancel_timer` | `timer_id` |
-| `timer_list.pause_timer` / `resume_timer` | `timer_id` |
-| `timer_list.add_time` | `timer_id`, `seconds` (negative shortens) |
-| `timer_list.clear_finished` / `clear_all` | — |
+Everything is done through the core `timer_list` actions, which target the entity:
 
 ```yaml
-action: timer_list.add_timer
+action: timer_list.create_timer
 target: { entity_id: timer_list.kitchen }
 data: { duration: "00:10:00", name: Pasta }
-response_variable: result   # result["timer_list.kitchen"].timer_id
 ```
 
-## Event
-
-`timer_list_timer_finished` fires when a timer completes, with `entity_id`, `timer_id`, `name`, `duration`. Finished timers stay in the list until removed with `clear_finished` / `cancel_timer`.
+Also available: `pause_timer`, `unpause_timer`, `cancel_timer`, `finish_timer`, `add_time`, `subtract_time`, `remove_timer`, `get_timers` (see the core docs). The entity state is the number of active timers. Finished and cancelled timers are archived (the 10 most recent are kept) until removed.
 
 ## Lovelace card
 
-The integration serves and registers `timer-list-card` automatically; no resource setup is needed (hard-refresh the browser after installing).
+The integration serves and registers `timer-list-card` automatically; hard-refresh the browser after installing.
 
 ```yaml
 type: custom:timer-list-card
@@ -44,7 +32,5 @@ entity: timer_list.kitchen
 title: Kitchen timers     # optional
 show_paused: true         # default true
 show_finished: false      # default false
-show_controls: true       # pause/resume/remove buttons, default true
+show_controls: true       # pause/resume/cancel buttons, default true
 ```
-
-Active timers show a live countdown, sorted by soonest finish.

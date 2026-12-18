@@ -12,7 +12,7 @@ from homeassistant.const import CONF_NAME
 from .const import DOMAIN
 
 
-class TimerListConfigFlow(ConfigFlow, domain=DOMAIN):
+class TimerListProviderConfigFlow(ConfigFlow, domain=DOMAIN):
     """Create a named timer list."""
 
     VERSION = 1

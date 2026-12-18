@@ -1,0 +1,17 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "New timer list",
+        "description": "Create a named list that can hold any number of dynamic timers. Manage its timers with the timer_list.* actions.",
+        "data": {
+          "name": "Name"
+        }
+      }
+    },
+    "error": {
+      "already_configured": "A timer list with this name already exists",
+      "name_required": "Name is required"
+    }
+  }
+}

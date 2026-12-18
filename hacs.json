@@ -1,5 +1,4 @@
 {
-  "name": "Timer List",
-  "render_readme": true,
-  "homeassistant": "2024.8.0"
+  "name": "Timer List Provider",
+  "render_readme": true
 }
